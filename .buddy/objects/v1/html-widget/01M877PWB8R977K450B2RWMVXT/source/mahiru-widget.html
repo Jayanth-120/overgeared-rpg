@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahiru - Angel Next Door</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0f172a;
+    color: #f1f5f9;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ---------- Layout ---------- */
+  .app {
+    display: flex;
+    height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+  }
+
+  /* ---------- Chat Panel (Left) ---------- */
+  .chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #0b0e14;
+    border-right: 1px solid #1e293b;
+  }
+
+  .chat-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #1e1b4b, #0f172a);
+  }
+
+  .avatar-mini {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0abfc, #a5b4fc);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 18px;
+    box-shadow: 0 0 20px rgba(240,171,252,0.4);
+  }
+
+  .chat-header .name { font-size: 17px; font-weight: 700; letter-spacing: -0.5px; }
+  .chat-header .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .msg { max-width: 75%; display: flex; flex-direction: column; gap: 4px; }
+  .msg.me { align-self: flex-end; align-items: flex-end; }
+  .msg.her { align-self: flex-start; }
+
+  .bubble {
+    padding: 11px 18px;
+    border-radius: 18px;
+    font-size: 15px; line-height: 1.55;
+    max-width: 100%;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .msg.me .bubble { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.her .bubble { background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px; border: 1px solid #334155; }
+
+  .msg-time { font-size: 11px; color: #64748b; }
+
+  .typing { font-size: 13px; color: #94a3b8; font-style: italic; }
+
+  /* ---------- Input Area ---------- */
+  .input-area {
+    padding: 18px 24px;
+    border-top: 1px solid #1e293b;
+    background: #0b0e14;
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+
+  textarea {
+    flex: 1; resize: none; border: 1px solid #334155;
+    border-radius: 14px; padding: 12px 16px;
+    background: #020617; color: #f1f5f9;
+    font-family: inherit; font-size: 14px;
+    min-height: 44px; max-height: 120px;
+    outline: none;
+  }
+  textarea::placeholder { color: #64748b; }
+
+  .btn-send {
+    width: 46px; height: 46px;
+    border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #f0abfc, #a5b4fc); color: #fff;
+    font-weight: 700; font-size: 20px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 0 15px rgba(240,171,252,0.4);
+  }
+  .btn-send:active { transform: scale(0.92); }
+  .btn-send:hover { box-shadow: 0 0 25px rgba(240,171,252,0.6); }
+
+  .btn-voice {
+    width: 46px; height: 46px;
+    border-radius: 50%; border: 1px solid #334155;
+    background: #020617; color: #f0abfc;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: all 0.2s;
+  }
+  .btn-voice.active { background: linear-gradient(135deg, #f0abfc, #a5b4fc); color: #fff; box-shadow: 0 0 25px rgba(240,171,252,0.6); }
+  .btn-voice.listening { background: #ef4444; color: #fff; animation: pulse-red 1.5s infinite; box-shadow: 0 0 25px rgba(239,68,68,0.5); }
+
+  @keyframes pulse-red {
+    0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+    50% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+  }
+
+  /* ---------- Character Panel (Right) ---------- */
+  .char-panel {
+    width: 460px;
+    background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+    display: flex; flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-glow {
+    position: absolute; top: -120px; left: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(240,171,252,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    animation: glow-pulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes glow-pulse {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.15); opacity: 0.9; }
+  }
+
+  .char-stage {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    padding-top: 50px;
+  }
+
+  /* ---------- Mahiru (Pretty Anime Character) ---------- */
+  .mahiru {
+    position: relative;
+    width: 260px; height: 340px;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-14px) rotate(-1deg); }
+    66% { transform: translateY(-8px) rotate(1deg); }
+  }
+
+  /* Hair - Blonde */
+  .hair-back {
+    position: absolute; top: -10px; left: -10px;
+    width: 280px; height: 240px; background: #fde68a;
+    border-radius: 140px 140px 60px 60px;
+    overflow: hidden; z-index: 2;
+    box-shadow: inset 0 -10px 30px rgba(253,230,138,0.3);
+  }
+  .hair-shine {
+    position: absolute; top: 30px; left: 60px; width: 90px; height: 120px;
+    background: rgba(255,255,255,0.35); border-radius: 60%;
+    filter: blur(8px); z-index: 3;
+  }
+  .hair-bang {
+    position: absolute; top: 15px; left: 30px; width: 200px; height: 130px;
+    background: #fde68a; border-radius: 80px 80px 0 0;
+    z-index: 4;
+  }
+  .hair-side-l, .hair-side-r {
+    position: absolute; top: 80px; width: 55px; height: 150px;
+    background: #fde68a; border-radius: 25px 0 0 25px; z-index: 3;
+  }
+  .hair-side-l { left: -15px; transform: rotate(-15deg); }
+  .hair-side-r { right: -15px; transform: rotate(15deg); border-radius: 0 25px 25px 0; }
+  .mahiru.shy .hair-side-l { animation: sway-side 3s ease-in-out infinite; }
+  .mahiru.shy .hair-side-r { animation: sway-side 3s ease-in-out infinite reverse; }
+  @keyframes sway-side {
+    0%,100% { transform: rotate(-15deg); }
+    50% { transform: rotate(-8deg); }
+  }
+
+  /* Head */
+  .head {
+    position: absolute; top: 25px; left: 80px;
+    width: 100px; height: 115px; background: #fcd5ce;
+    border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+    z-index: 5; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: inset -2px -2px 6px rgba(0,0,0,0.05);
+  }
+  .mahiru.talking .head { animation: talk-nod 0.4s ease-in-out infinite; }
+  .mahiru.shy .head { animation: shy-hide 2s ease-in-out infinite; }
+  @keyframes talk-nod {
+    0%,100% { transform: rotate(0deg) translateY(0) scale(1); }
+    50% { transform: rotate(4deg) translateY(-3px) scale(1.02); }
+  }
+  @keyframes shy-hide {
+    0%,100% { transform: rotate(0deg) translateX(0); }
+    25% { transform: rotate(-8deg) translateX(-6px); }
+    75% { transform: rotate(8deg) translateX(6px); }
+  }
+
+  /* Eyes - Violet */
+  .eyes { position: absolute; top: 42px; left: 12px; width: 76px; height: 38px; z-index: 6; display: flex; gap: 8px; }
+  .eye { width: 30px; height: 36px; background: #fff; border-radius: 50%; position: relative; overflow: hidden; box-shadow: inset -2px -2px 5px rgba(0,0,0,0.08); transition: all 0.2s; }
+  .pupil { position: absolute; top: 8px; left: 10px; width: 12px; height: 16px; background: #7c3aed; border-radius: 50%; transition: all 0.15s; box-shadow: inset -1px -1px 3px rgba(0,0,0,0.2); }
+  .pupil::after { content:''; position: absolute; top: 3px; left: 4px; width: 4px; height: 4px; background: #fff; border-radius: 50%; }
+  .eye-lash { position: absolute; top: -5px; left: -2px; width: 34px; height: 11px; background: #fde68a; border-radius: 18px 18px 0 0; z-index: 7; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+  .eyes.blink .eye { height: 5px; border-radius: 60% 60% 0 0; background: #fde68a; }
+  .eyes.blink .pupil, .eyes.blink .eye-lash { display: none; }
+  .mahiru.happy .eyes { height: 7px; top: 48px; }
+  .mahiru.happy .eye { border-radius: 50% 50% 0 0; background: #fde68a; height: 5px; }
+  .mahiru.happy .pupil, .mahiru.happy .eye-lash { display: none; }
+  .mahiru.surprised .eyes { top: 38px; }
+  .mahiru.surprised .pupil { transform: scale(0.6); }
+  .mahiru.sad .pupil { top: 12px; }
+  .mahiru.thinking .pupil { top: 6px; left: 15px; transform: rotate(-20deg); }
+  .mahiru.shy .eyes { height: 6px; top: 48px; }
+  .mahiru.shy .eye { border-radius: 50% 50% 0 0; background: #fde68a; height: 5px; }
+  .mahiru.shy .pupil, .mahiru.shy .eye-lash { display: none; }
+
+  /* Auto blink */
+  @keyframes blink-auto {
+    0%, 94%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.05); }
+  }
+  .eye { animation: blink-auto 4s ease-in-out infinite; }
+  .eye:nth-child(2) { animation-delay: 0.1s; }
+
+  /* Mouth */
+  .mouth {
+    position: absolute; bottom: 28px; left: 38px; width: 24px; height: 14px;
+    z-index: 6; transition: all 0.2s;
+  }
+  .mouth.smile { background: #fbcfe8; height: 9px; border-radius: 0 0 14px 14px; border: 2.5px solid #fbcfe8; border-top: none; }
+  .mouth.open { background: #2d1b3e; height: 14px; width: 15px; border-radius: 50%; animation: mouth-bob 0.15s infinite; }
+  .mouth.surprise { background: transparent; border: 3px solid #2d1b3e; border-radius: 50%; width: 18px; height: 18px; bottom: 22px; left: 41px; }
+  .mouth.frown { background: transparent; border: 2.5px solid #7c3aed; border-top: none; border-radius: 0 0 14px 14px; height: 11px; width: 22px; bottom: 26px; left: 39px; transform: rotate(180deg); }
+  @keyframes mouth-bob {
+    0%,100% { height: 14px; }
+    50% { height: 9px; }
+  }
+  .mahiru.happy .mouth { bottom: 32px; }
+  .mahiru.happy .mouth.smile { height: 12px; width: 34px; left: 33px; }
+  .mahiru.surprised .mouth { display: none; }
+  .mahiru.surprised .mouth.surprise { display: block; }
+  .mahiru.sad .mouth { display: none; }
+  .mahiru.sad .mouth.frown { display: block; }
+  .mahiru.thinking .mouth { display: none; }
+
+  /* Blush */
+  .blush {
+    position: absolute; bottom: 48px; left: 14px; width: 20px; height: 20px;
+    background: #fbcfe8; border-radius: 50%; opacity: 0.5; z-index: 6;
+    filter: blur(6px); transition: all 0.3s;
+  }
+  .blush.right { left: auto; right: 14px; }
+  .mahiru.shy .blush { opacity: 0.9; filter: blur(3px); width: 26px; height: 26px; bottom: 42px; }
+  .mahiru.shy .blush.right { right: 14px; bottom: 42px; }
+  .mahiru.happy .blush { opacity: 0.7; }
+
+  /* Hands */
+  .hands {
+    position: absolute; bottom: 55px; left: 40px; width: 180px; height: 60px;
+    z-index: 1; display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .hand {
+    width: 34px; height: 34px; background: #fcd5ce;
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    box-shadow: inset -1px -1px 3px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+  }
+  .hand-l { transform: rotate(-10deg); }
+  .hand-r { transform: rotate(10deg); }
+  .mahiru.wave .hand-r { animation: wave-hand 1.5s ease-in-out infinite; }
+  .mahiru.clap .hand-l { animation: clap-hand 0.5s ease-in-out infinite; }
+  .mahiru.clap .hand-r { animation: clap-hand 0.5s ease-in-out infinite; }
+  @keyframes wave-hand {
+    0%,100% { transform: rotate(10deg); }
+    25% { transform: rotate(-25deg); }
+    75% { transform: rotate(10deg); }
+  }
+  @keyframes clap-hand {
+    0%,100% { transform: rotate(10deg) translateY(0); }
+    50% { transform: rotate(0deg) translateY(-12px); }
+  }
+  .mahiru.happy .hand-r { transform: rotate(10deg) scale(1.1); }
+  .mahiru.shy .hand-l { transform: rotate(-10deg) translateY(8px); }
+
+  /* Expression bubble */
+  .expr-bubble {
+    position: absolute; top: -34px; left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.95); border: 1.5px solid #f0abfc;
+    font-size: 11.5px; font-weight: 800; color: #f0abfc;
+    pointer-events: none; opacity: 0; transition: all 0.2s;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .mahiru.show-expr .expr-bubble { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+  /* ---------- Status / Controls ---------- */
+  .char-status {
+    padding: 14px 24px; border-top: 1px solid #1e293b;
+    display: flex; gap: 12px; align-items: center; justify-content: center;
+    font-size: 12px; color: #94a3b8;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .char-panel { display: none; }
+    .app { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Chat Panel -->
+  <div class="chat-panel">
+    <div class="chat-header">
+      <div class="avatar-mini">M</div>
+      <div>
+        <div class="name">Mahiru</div>
+        <div class="sub">Your Angel Next Door ✨</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg her">
+        <div class="bubble">Hello~! I'm Mahiru. I'm so happy you're here with me today~ 💖</div>
+        <div class="msg-time">just now</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <button class="btn-voice" id="btn-voice" title="Voice">🎙️</button>
+      <textarea id="user-input" placeholder="Say something to Mahiru..."></textarea>
+      <button class="btn-send" id="btn-send">▶</button>
+    </div>
+  </div>
+
+  <!-- Character Panel -->
+  <div class="char-panel">
+    <div class="bg-glow"></div>
+    <div class="char-stage">
+      <div class="mahiru happy wave" id="mahiru" data-expr="happy">
+        <div class="expr-bubble" id="expr-bubble">Hi there~!</div>
+        <div class="hair-back">
+          <div class="hair-shine"></div>
+        </div>
+        <div class="hair-bang"></div>
+        <div class="hair-side-l"></div>
+        <div class="hair-side-r"></div>
+        <div class="head"></div>
+        <div class="eyes">
+          <div class="eye"><div class="eye-lash"></div><div class="pupil"></div></div>
+          <div class="eye"><div class="eye-lash"></div><div class="pupil"></div></div>
+        </div>
+        <div class="mouth smile"></div>
+        <div class="blush"></div>
+        <div class="blush right"></div>
+        <div class="hands">
+          <div class="hand hand-l"></div>
+          <div class="hand hand-r"></div>
+        </div>
+      </div>
+    </div>
+    <div class="char-status">
+      <span class="dot"></span>
+      <span id="status-text">Expressive & Interactive</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const mahiru = document.getElementById('mahiru');
+  const exprBubble = document.getElementById('expr-bubble');
+  const messages = document.getElementById('messages');
+  const userInput = document.getElementById('user-input');
+  const btnSend = document.getElementById('btn-send');
+  const btnVoice = document.getElementById('btn-voice');
+  const statusText = document.getElementById('status-text');
+
+  const EXPRESSIONS = {
+    happy: { cls: 'happy', bubble: 'Hehe, that's wonderful~ 💖', move: 'float', hands: 'wave' },
+    surprised: { cls: 'surprised', bubble: 'Eh?! Really?! 😲', move: 'bounce', hands: 'none' },
+    shy: { cls: 'shy', bubble: 'U-um... thank you... *blushes* 😳', move: 'sway', hands: 'shy' },
+    sad: { cls: 'sad', bubble: 'Aww... I hope you feel better soon 😢', move: 'float', hands: 'none' },
+    thinking: { cls: 'thinking', bubble: 'Hmm... let me think carefully 🤔', move: 'float', hands: 'none' },
+    neutral: { cls: '', bubble: '', move: 'float', hands: 'none' }
+  };
+
+  function detectMood(text) {
+    const t = text.toLowerCase();
+    if (t.includes('?') || t.includes('what') || t.includes('how') || t.includes('why')) return 'thinking';
+    if (t.includes('wow') || t.includes('amazing') || t.includes('incredible') || t.includes('?!')) return 'surprised';
+    if (t.includes('love') || t.includes('cute') || t.includes('adorable') || t.includes('thank') || t.includes('pretty')) return 'shy';
+    if (t.includes('sad') || t.includes('sorry') || t.includes('bad') || t.includes('hurt')) return 'sad';
+    if (t.includes('happy') || t.includes('great') || t.includes('good') || t.includes('fun') || t.includes('nice')) return 'happy';
+    return 'neutral';
+  }
+
+  function setExpression(mood, bubbleText) {
+    Object.values(EXPRESSIONS).forEach(e => {
+      if (e.cls) mahiru.classList.remove(e.cls);
+      if (e.hands && e.hands !== 'none') mahiru.classList.remove(e.hands);
+    });
+    if (mood !== 'neutral' && EXPRESSIONS[mood]) {
+      const cfg = EXPRESSIONS[mood];
+      mahiru.classList.add(cfg.cls);
+      mahiru.classList.add('show-expr');
+      if (cfg.hands && cfg.hands !== 'none') mahiru.classList.add(cfg.hands);
+      exprBubble.textContent = bubbleText || cfg.bubble;
+    } else {
+      mahiru.classList.remove('show-expr');
+    }
+    statusText.textContent = (mood.charAt(0).toUpperCase() + mood.slice(1)) + ' mode';
+  }
+
+  function setTalking(isTalking) {
+    mahiru.classList.toggle('talking', isTalking);
+  }
+
+  function addMessage(text, sender, mood) {
+    const div = document.createElement('div');
+    div.className = `msg ${sender}`;
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    div.innerHTML = `<div class="bubble">${text}</div><div class="msg-time">${time}</div>`;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    if (sender === 'her' && mood) setExpression(mood);
+  }
+
+  function typeBotResponse(text, mood) {
+    const div = document.createElement('div');
+    div.className = 'msg her';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    div.appendChild(bubble);
+    const timeDiv = document.createElement('div');
+    timeDiv.className = 'msg-time';
+    timeDiv.textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    div.appendChild(timeDiv);
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+
+    setTalking(true);
+    setExpression(mood, null);
+
+    let i = 0;
+    const interval = setInterval(() => {
+      bubble.textContent += text[i];
+      messages.scrollTop = messages.scrollHeight;
+      i++;
+      if (i >= text.length) {
+        clearInterval(interval);
+        setTalking(false);
+      }
+    }, 28);
+  }
+
+  function handleUserMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    userInput.value = '';
+    userInput.style.height = 'auto';
+
+    addMessage(text, 'me');
+    setTalking(false);
+    mahiru.classList.remove('show-expr');
+
+    const typing = document.createElement('div');
+    typing.className = 'msg her typing';
+    typing.textContent = 'Mahiru is thinking...';
+    messages.appendChild(typing);
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      const mood = detectMood(text);
+      const replies = {
+        happy: ["That's wonderful to hear! I'm smiling just thinking about it~ ✨", "Yay! You made my day~ 💖", "Hehe, I'm so happy for you!"],
+        surprised: ["Wait, really? I didn't see that coming at all! 😲", "Eh?! That's amazing! Tell me more!"],
+        shy: ["U-um... thank you... you're too kind... 😳", "O-okay... *blushes and looks away*"],
+        sad: ["I'm here for you... let's talk about it, okay? 😢", "Don't be sad... I'll listen to you."],
+        thinking: ["Hmm, let me think about that carefully... 🤔", "That's an interesting question! Let me see..."],
+        neutral: ["I see! That's interesting. Can you tell me more?", "Got it! What else would you like to talk about~?"]
+      };
+      const pool = replies[mood] || replies.neutral;
+      const reply = pool[Math.floor(Math.random() * pool.length)];
+      typeBotResponse(reply, mood);
+    }, 1200);
+  }
+
+  btnSend.addEventListener('click', handleUserMessage);
+  userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleUserMessage(); }
+    userInput.style.height = 'auto';
+    userInput.style.height = Math.min(userInput.scrollHeight, 120) + 'px';
+  });
+
+  let listening = false;
+  btnVoice.addEventListener('click', () => {
+    listening = !listening;
+    btnVoice.classList.toggle('active', listening);
+    btnVoice.classList.toggle('listening', listening);
+    btnVoice.textContent = listening ? '⏹️' : '🎙️';
+    statusText.textContent = listening ? 'Listening...' : 'Expressive & Interactive';
+    if (listening) {
+      setExpression('thinking', "I'm listening~");
+      setTimeout(() => {
+        listening = false;
+        btnVoice.classList.remove('active', 'listening');
+        btnVoice.textContent = '🎙️';
+        setExpression('neutral');
+        statusText.textContent = 'Expressive & Interactive';
+      }, 3000);
+    }
+  });
+
+  setExpression('happy');
+</script>
+</body>
+</html>

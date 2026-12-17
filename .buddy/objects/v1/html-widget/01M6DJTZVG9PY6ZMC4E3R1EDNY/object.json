@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "html-widget",
+  "objectID": "01M6DJTZVG9PY6ZMC4E3R1EDNY",
+  "title": "Nudge Tool Card",
+  "description": "Review the proposed reminder tool card.",
+  "status": "ready",
+  "lifecycle": "live",
+  "createdAt": "2026-11-02T07:33:32.664Z",
+  "updatedAt": "2026-11-02T07:33:32.664Z",
+  "origin": {
+    "kind": "tool",
+    "sessionID": "ses_e64e75294ffenBT9cll0oXvjOM",
+    "messageID": "msg_19b2d4ea8001quMYGRNuvIre6x",
+    "callID": "call_1b733dfc156b4e5998c09816257b1892"
+  },
+  "sourceRefs": [
+    {
+      "role": "original",
+      "path": "tool-card.html",
+      "displayPath": "tool-card.html",
+      "workspacePath": "tool-card.html",
+      "mutable": false,
+      "copied": false,
+      "availability": "missing",
+      "exists": false
+    },
+    {
+      "role": "authoring",
+      "path": ".buddy/objects/v1/html-widget/01M6DJTZVG9PY6ZMC4E3R1EDNY/source",
+      "displayPath": ".buddy/objects/v1/html-widget/01M6DJTZVG9PY6ZMC4E3R1EDNY/source",
+      "workspacePath": ".buddy/objects/v1/html-widget/01M6DJTZVG9PY6ZMC4E3R1EDNY/source",
+      "mutable": true,
+      "copied": false,
+      "availability": "available",
+      "exists": true,
+      "sizeBytes": 1788,
+      "modifiedAt": "2026-11-02T07:33:18.152Z"
+    }
+  ],
+  "views": [
+    {
+      "viewID": "runtime",
+      "label": "Widget",
+      "surfaces": [
+        "inline",
+        "bench",
+        "source"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "inline": {
+        "renderer": "html-widget",
+        "params": {
+          "renderer": "html-widget",
+          "entryPath": "tool-card.html",
+          "viewportPreset": "standard_16_10"
+        }
+      },
+      "bench": {
+        "resolver": "object-view"
+      },
+      "source": {
+        "sourceRoot": ".buddy/objects/v1/html-widget/01M6DJTZVG9PY6ZMC4E3R1EDNY/source",
+        "entryPath": "tool-card.html"
+      }
+    }
+  ],
+  "summary": {
+    "kind": "html-widget",
+    "entryPath": "tool-card.html",
+    "viewportPreset": "standard_16_10",
+    "sourceVersion": "BE9E86FCC8C2AF3CDB4D493EB1",
+    "warnings": []
+  }
+}

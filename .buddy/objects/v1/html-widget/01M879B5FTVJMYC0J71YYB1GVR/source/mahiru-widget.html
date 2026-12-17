@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mahiru - Task Companion</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 100%); color: #333; font-family: 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+  #app { width: 100%; height: 100%; position: relative; }
+
+  /* ===== MAHIRU CHARACTER ===== */
+  #character-wrap {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+    width: 260px;
+    height: 520px;
+    z-index: 10;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* ---------- HAIR ---------- */
+  /* Back hair - long flowing blonde */
+  #hair-back {
+    position: absolute;
+    top: -20px; left: -70px;
+    width: 260px; height: 460px;
+    background: #ffe082;
+    border-radius: 55% 45% 50% 50% / 55% 55% 45% 45%;
+    z-index: 1;
+    box-shadow: inset -10px -12px 0 #ffd54f;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+    animation: hairSway 5s ease-in-out infinite;
+  }
+
+  #hair-back::after {
+    content: ''; position: absolute;
+    top: 60px; right: -30px;
+    width: 120px; height: 200px;
+    background: #ffe082;
+    border-radius: 60% 40% 50% 50% / 50% 50% 50% 50%;
+    transform: rotate(15deg);
+  }
+
+  /* Front hair - frame face */
+  #hair-front {
+    position: absolute;
+    top: 15px; left: 45px;
+    width: 170px; height: 420px;
+    background: #ffe082;
+    border-radius: 45% 55% 50% 50% / 55% 55% 45% 45%;
+    z-index: 8;
+    box-shadow: inset 10px -12px 0 #ffd54f;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+    animation: hairSway 5s ease-in-out infinite reverse;
+  }
+
+  /* Bangs - straight across forehead */
+  #bangs {
+    position: absolute;
+    top: -8px; left: 15px;
+    width: 200px; height: 115px;
+    background: #ffe082;
+    border-radius: 45% 45% 0 0 / 55% 55% 0 0;
+    z-index: 5;
+    box-shadow: inset 0 -7px 0 #ffd54f;
+  }
+
+  /* Bangs side locks */
+  .side-lock {
+    position: absolute;
+    top: 60px; width: 55px; height: 160px;
+    background: #ffe082;
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    z-index: 4;
+    box-shadow: inset -3px -5px 0 #ffd54f;
+  }
+  #side-lock-l { left: -15px; transform: rotate(-12deg); }
+  #side-lock-r { right: -15px; transform: rotate(12deg); }
+
+  /* ---------- FACE ---------- */
+  #face {
+    position: absolute;
+    top: 55px; left: 55px;
+    width: 135px; height: 165px;
+    background: #ffe0b2;
+    border-radius: 40% 60% 30% 30% / 50% 50% 40% 40%;
+    z-index: 6;
+    box-shadow: inset -4px -4px 10px rgba(255,224,130,0.4), 0 3px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  /* Cheeks / Blush */
+  .blush {
+    position: absolute;
+    width: 26px; height: 18px;
+    background: #ffab91;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 7;
+    filter: blur(2px);
+    transition: opacity 0.3s;
+  }
+  #blush-l { top: 98px; left: 12px; transform: rotate(-10deg); }
+  #blush-r { top: 98px; right: 12px; transform: rotate(10deg); }
+
+  /* Eyes - anime style */
+  #eyes-wrap {
+    position: absolute;
+    top: 60px; left: 50%;
+    transform: translateX(-50%);
+    width: 95px;
+    display: flex;
+    gap: 10px;
+    z-index: 7;
+  }
+
+  .eye {
+    width: 42px; height: 36px;
+    background: #fff;
+    border-radius: 55% / 65% 65% 35% 35%;
+    position: relative;
+    border: 2px solid #5d4037;
+    overflow: hidden;
+    box-shadow: inset -1px -1px 3px rgba(0,0,0,0.1);
+  }
+
+  .eye-lash {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 14px;
+    background: #4a2c0a;
+    border-radius: 50% 50% 0 0;
+    border-bottom: 2px solid #5d4037;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .iris {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 17px; height: 17px;
+    background: radial-gradient(circle at 30% 30%, #f4d03f, #d4a017);
+    border-radius: 50%;
+    border: 2px solid #8d6e63;
+    box-shadow: inset -1px -1px 2px #b8860b;
+    z-index: 3;
+  }
+
+  .pupil {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 7px; height: 7px;
+    background: #4a2c0a;
+    border-radius: 50%;
+    z-index: 4;
+  }
+
+  .eye-highlight-main {
+    position: absolute;
+    top: 5px; left: 11px;
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .eye-highlight-sub {
+    position: absolute;
+    bottom: 6px; right: 4px;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .eye-lid {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #ffe082;
+    border-radius: 55% / 65% 65% 35% 35%;
+    transform-origin: top center;
+    transform: scaleY(0.02);
+    transition: transform 0.14s ease;
+    z-index: 6;
+  }
+
+  /* Eyebrows */
+  .eyebrow {
+    position: absolute;
+    top: 44px; width: 24px; height: 5px;
+    background: #ffd54f;
+    border-radius: 3px;
+    z-index: 5;
+    box-shadow: inset -1px -1px 0 #ffb300;
+  }
+  #eyebrow-l { left: 22px; transform: rotate(-5deg); }
+  #eyebrow-r { right: 22px; transform: rotate(5deg); }
+
+  /* Nose - tiny */
+  #nose {
+    position: absolute;
+    top: 108px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 4px;
+    background: #ffcc80;
+    border-radius: 50%;
+    z-index: 5;
+    opacity: 0.6;
+  }
+
+  /* ---------- MOUTH ---------- */
+  #mouth-wrap {
+    position: absolute;
+    top: 122px; left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    z-index: 7;
+  }
+
+  #mouth-smile {
+    width: 20px; height: 8px;
+    border: 2px solid #8d6e63;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    margin: 0 auto;
+    transform: scaleY(0.9);
+    transition: all 0.2s;
+  }
+
+  #mouth-small {
+    width: 12px; height: 7px;
+    background: #8d6e63;
+    border-radius: 50%;
+    margin: 5px auto 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  /* ---------- BODY - SCHOOL UNIFORM ---------- */
+  #body-wrap {
+    position: absolute;
+    top: 210px; left: 0;
+    width: 100%;
+    z-index: 4;
+  }
+
+  /* Neck */
+  #neck {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 42px; height: 12px;
+    background: #ffe0b2;
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+  }
+
+  /* White shirt */
+  #shirt {
+    position: absolute;
+    top: 10px; left: 0;
+    width: 100%; height: 85px;
+    background: #e3f2fd;
+    border-radius: 0 0 18px 18px;
+    box-shadow: inset 0 3px 0 #bbdefb;
+    z-index: 3;
+  }
+
+  /* Collar */
+  #collar {
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    width: 62px; height: 18px;
+    background: #e3f2fd;
+    border-bottom: 2px solid #b0bec5;
+    border-radius: 0 0 7px 7px;
+    z-index: 4;
+  }
+
+  /* Red bow */
+  #bow {
+    position: absolute;
+    top: 17px; left: 50%;
+    transform: translateX(-50%);
+    width: 28px; height: 20px;
+    background: #a62a2a;
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    box-shadow: inset -2px -2px 0 #7a1f1f;
+    z-index: 5;
+  }
+  #bow::before, #bow::after {
+    content: ''; position: absolute; width: 13px; height: 13px;
+    background: #a62a2a; border-radius: 50%;
+    top: -5px;
+  }
+  #bow::before { left: -5px; }
+  #bow::after { right: -5px; }
+
+  /* Skirt - brown plaid */
+  #skirt {
+    position: absolute;
+    top: 90px; left: 0;
+    width: 100%; height: 62px;
+    background: #a1887f;
+    border-radius: 0 0 16px 16px;
+    overflow: hidden;
+    box-shadow: inset 0 -3px 0 #8d6e63;
+    z-index: 3;
+  }
+  .plaid {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px);
+    background-size: 13px 13px;
+    opacity: 0.5;
+  }
+
+  /* Black tights */
+  #tights {
+    position: absolute;
+    top: 148px; left: 50%;
+    transform: translateX(-50%);
+    width: 100px; height: 150px;
+    z-index: 2;
+  }
+  .tight {
+    position: absolute;
+    top: 0; width: 30px; height: 140px;
+    background: #4e342e;
+    border-radius: 15px;
+    box-shadow: inset -1px -1px 3px rgba(0,0,0,0.2);
+  }
+  #tight-l { left: 14px; transform: rotate(-6deg); }
+  #tight-r { right: 14px; transform: rotate(6deg); }
+
+  /* Black shoes */
+  #shoes {
+    position: absolute;
+    top: 135px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 22px;
+    z-index: 4;
+  }
+  .shoe {
+    position: absolute;
+    width: 40px; height: 18px;
+    background: #3e2723;
+    border-radius: 12px 12px 5px 5px;
+    box-shadow: inset -1px -1px 2px rgba(0,0,0,0.3);
+  }
+  #shoe-l { left: 16px; }
+  #shoe-r { right: 16px; }
+
+  /* ---------- EMOTION STATES ---------- */
+  #character-wrap.happy #mouth-smile { border-color: #a62a2a; transform: scaleY(1.25); }
+  #character-wrap.happy #mouth-small { opacity: 0; }
+  #character-wrap.happy #blush-l, #character-wrap.happy #blush-r { opacity: 0.6; }
+
+  #character-wrap.shy #mouth-smile { transform: scaleY(0.55); opacity: 0.8; }
+  #character-wrap.shy #mouth-small { opacity: 1; }
+  #character-wrap.shy #blush-l, #character-wrap.shy #blush-r { opacity: 0.85; }
+
+  #character-wrap.surprised #mouth-smile { opacity: 0; }
+  #character-wrap.surprised #mouth-small { width: 9px; height: 9px; opacity: 1; margin-top: 3px; }
+
+  /* Blink */
+  #character-wrap.blinking .eye-lid { transform: scaleY(1); }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: 16px; z-index: 20;
+    text-align: center; font-size: 22px; font-weight: 800;
+    letter-spacing: 3px; color: #4a2c0a;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.7);
+  }
+
+  /* ---------- TASK AREA ---------- */
+  #task-area {
+    position: absolute; top: 70px; left: 0; right: 0; bottom: 120px;
+    padding: 0 20px; overflow-y: auto; z-index: 20;
+  }
+
+  #input-wrap {
+    position: absolute; bottom: 140px; left: 0; right: 0; padding: 0 20px; z-index: 20;
+  }
+
+  #task-input {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.92); border: none;
+    border-radius: 30px; font-size: 16px; color: #4a2c0a;
+    outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  #task-input::placeholder { color: #aaa; }
+
+  #add-btn {
+    position: absolute; bottom: 40px; right: 24px;
+    width: 56px; height: 56px;
+    background: #ffab91; border: none; border-radius: 50%;
+    color: #fff; font-size: 28px; font-weight: 800;
+    cursor: pointer; z-index: 25;
+    box-shadow: 0 6px 16px rgba(255,171,145,0.5);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  #add-btn:active { transform: scale(0.9); box-shadow: 0 2px 6px rgba(255,171,145,0.4); }
+
+  /* Task list */
+  .task-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+  .task {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: rgba(255,255,255,0.9);
+    border-radius: 16px; color: #4a2c0a; font-size: 16px;
+    animation: slideIn 0.35s ease-out;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    position: relative; overflow: hidden;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .task.completed .task-text { text-decoration: line-through; color: #aaa; }
+  .task.done { animation: slideOut 0.35s ease-in forwards; opacity: 0; }
+  @keyframes slideOut { to { transform: translateX(100%); opacity: 0; height: 0; padding: 0; margin: 0; } }
+
+  .checkbox {
+    width: 24px; height: 24px; border: 2px solid #ffab91;
+    border-radius: 50%; flex-shrink: 0; cursor: pointer;
+    position: relative; transition: all 0.2s; background: #fff;
+  }
+  .checkbox.checked { background: #ffab91; border-color: #ffab91; }
+  .checkbox.checked::after {
+    content: '✓'; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); color: #fff;
+    font-weight: 800; font-size: 14px;
+  }
+
+  .task-text { flex: 1; word-break: break-word; }
+
+  .delete-btn {
+    width: 28px; height: 28px; background: #ffe0b2;
+    border: none; border-radius: 50%; color: #ffab91;
+    font-size: 16px; cursor: pointer; flex-shrink: 0;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+  .delete-btn:hover { opacity: 1; }
+
+  .empty {
+    text-align: center; padding: 40px 20px;
+    color: rgba(74,44,10,0.45); font-size: 15px;
+  }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) scale(0.95) translateY(0); }
+    50% { transform: translateX(-50%) scale(0.95) translateY(-10px); }
+  }
+  @keyframes hairSway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>Mahiru's Tasks</header>
+
+  <div id="character-wrap" class="shy">
+    <!-- Hair -->
+    <div id="hair-back"></div>
+    <div id="bangs"></div>
+    <div class="side-lock" id="side-lock-l"></div>
+    <div class="side-lock" id="side-lock-r"></div>
+
+    <!-- Face -->
+    <div id="face">
+      <div id="eyes-wrap">
+        <div class="eye">
+          <div class="eye-lash"></div>
+          <div class="iris">
+            <div class="pupil"></div>
+            <div class="eye-highlight-main"></div>
+            <div class="eye-highlight-sub"></div>
+          </div>
+          <div class="eye-lid"></div>
+        </div>
+        <div class="eye">
+          <div class="eye-lash"></div>
+          <div class="iris">
+            <div class="pupil"></div>
+            <div class="eye-highlight-main"></div>
+            <div class="eye-highlight-sub"></div>
+          </div>
+          <div class="eye-lid"></div>
+        </div>
+      </div>
+      <div id="eyebrow-l" class="eyebrow"></div>
+      <div id="eyebrow-r" class="eyebrow"></div>
+      <div id="blush-l" class="blush"></div>
+      <div id="blush-r" class="blush"></div>
+      <div id="nose"></div>
+      <div id="mouth-wrap">
+        <div id="mouth-smile"></div>
+        <div id="mouth-small"></div>
+      </div>
+    </div>
+
+    <div id="hair-front"></div>
+
+    <!-- Body -->
+    <div id="body-wrap">
+      <div id="neck"></div>
+      <div id="shirt">
+        <div id="collar"></div>
+        <div id="bow"></div>
+      </div>
+      <div id="skirt"><div class="plaid"></div></div>
+      <div id="tights">
+        <div class="tight" id="tight-l"></div>
+        <div class="tight" id="tight-r"></div>
+      </div>
+      <div id="shoes">
+        <div class="shoe" id="shoe-l"></div>
+        <div class="shoe" id="shoe-r"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="task-area">
+    <div class="task-list" id="task-list">
+      <div class="empty">No tasks yet. Add one below!</div>
+    </div>
+  </div>
+
+  <div id="input-wrap">
+    <input type="text" id="task-input" placeholder="What needs doing?">
+  </div>
+
+  <button id="add-btn">+</button>
+</div>
+
+<script>
+  const input = document.getElementById('task-input');
+  const addBtn = document.getElementById('add-btn');
+  const list = document.getElementById('task-list');
+  const wrap = document.getElementById('character-wrap');
+
+  let tasks = JSON.parse(localStorage.getItem('mahiru_tasks') || '[]');
+  let emotion = 'shy';
+
+  function save() { localStorage.setItem('mahiru_tasks', JSON.stringify(tasks)); }
+
+  function setEmotion(e) {
+    emotion = e;
+    wrap.className = '';
+    wrap.classList.add(e);
+  }
+
+  function blink() {
+    wrap.classList.add('blinking');
+    setTimeout(() => wrap.classList.remove('blinking'), 150);
+  }
+
+  function render() {
+    list.innerHTML = '';
+    if (tasks.length === 0) {
+      list.innerHTML = '<div class="empty">No tasks yet. Add one below!</div>';
+      setEmotion('shy');
+      return;
+    }
+    const doneCount = tasks.filter(t => t.done).length;
+    if (doneCount === tasks.length) setEmotion('happy');
+    else setEmotion('surprised');
+
+    tasks.forEach((t, i) => {
+      const el = document.createElement('div');
+      el.className = 'task' + (t.done ? ' completed' : '');
+      el.innerHTML = `
+        <div class="checkbox ${t.done ? 'checked' : ''}" data-i="${i}" aria-label="toggle"></div>
+        <div class="task-text">${escapeHtml(t.text)}</div>
+        <button class="delete-btn" data-i="${i}" aria-label="delete">✕</button>
+      `;
+      list.appendChild(el);
+    });
+  }
+
+  function escapeHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function add() {
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.push({ text, done: false, id: Date.now() });
+    input.value = '';
+    save();
+    render();
+    blink();
+    wrap.style.transform = 'translateX(-50%) scale(1.02)';
+    setTimeout(() => { wrap.style.transform = 'translateX(-50%) scale(0.95)'; }, 160);
+  }
+
+  function toggle(i) {
+    tasks[i].done = !tasks[i].done;
+    save();
+    const el = list.children[i];
+    if (tasks[i].done) {
+      el.classList.add('done');
+      setTimeout(() => { tasks = tasks.filter((_, idx) => idx !== i); save(); render(); }, 350);
+    } else {
+      render();
+    }
+  }
+
+  function remove(i) {
+    tasks = tasks.filter((_, idx) => idx !== i);
+    save();
+    render();
+  }
+
+  list.addEventListener('click', (e) => {
+    const cb = e.target.closest('.checkbox');
+    const del = e.target.closest('.delete-btn');
+    if (cb) toggle(Number(cb.dataset.i));
+    if (del) remove(Number(del.dataset.i));
+  });
+
+  addBtn.addEventListener('click', add);
+  input.addEventListener('keypress', (e) => { if (e.key === 'Enter') add(); });
+
+  setInterval(blink, 3400);
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "html-widget",
+  "objectID": "01M6E8E5W71Q63A9MDSYH6EGGX",
+  "title": "Greed: Shaping the World",
+  "description": "A fan-made Satisfy-inspired RPG prototype with random starter jobs, use-based skills, level progression, attributes, quests, combat, and crafting.",
+  "status": "ready",
+  "lifecycle": "live",
+  "createdAt": "2026-11-02T13:51:01.516Z",
+  "updatedAt": "2026-11-02T13:51:01.516Z",
+  "origin": {
+    "kind": "tool",
+    "sessionID": "ses_e637eb3d4ffeDbTQ4VSFcOQEux",
+    "messageID": "msg_19c86efc3001ColkpfmgsMjhfx",
+    "callID": "call_9df701237ba24cfba5042e5e2821d906"
+  },
+  "sourceRefs": [
+    {
+      "role": "original",
+      "path": "greed-shaping-world.html",
+      "displayPath": "greed-shaping-world.html",
+      "workspacePath": "greed-shaping-world.html",
+      "mutable": false,
+      "copied": false,
+      "availability": "missing",
+      "exists": false
+    },
+    {
+      "role": "authoring",
+      "path": ".buddy/objects/v1/html-widget/01M6E8E5W71Q63A9MDSYH6EGGX/source",
+      "displayPath": ".buddy/objects/v1/html-widget/01M6E8E5W71Q63A9MDSYH6EGGX/source",
+      "workspacePath": ".buddy/objects/v1/html-widget/01M6E8E5W71Q63A9MDSYH6EGGX/source",
+      "mutable": true,
+      "copied": false,
+      "availability": "available",
+      "exists": true,
+      "sizeBytes": 14564,
+      "modifiedAt": "2026-11-02T13:50:51.182Z"
+    }
+  ],
+  "views": [
+    {
+      "viewID": "runtime",
+      "label": "Widget",
+      "surfaces": [
+        "inline",
+        "bench",
+        "source"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "inline": {
+        "renderer": "html-widget",
+        "params": {
+          "renderer": "html-widget",
+          "entryPath": "greed-shaping-world.html",
+          "viewportPreset": "wide_16_9"
+        }
+      },
+      "bench": {
+        "resolver": "object-view"
+      },
+      "source": {
+        "sourceRoot": ".buddy/objects/v1/html-widget/01M6E8E5W71Q63A9MDSYH6EGGX/source",
+        "entryPath": "greed-shaping-world.html"
+      }
+    }
+  ],
+  "summary": {
+    "kind": "html-widget",
+    "entryPath": "greed-shaping-world.html",
+    "viewportPreset": "wide_16_9",
+    "sourceVersion": "78DA48444085AA4569712B7C77",
+    "warnings": []
+  }
+}

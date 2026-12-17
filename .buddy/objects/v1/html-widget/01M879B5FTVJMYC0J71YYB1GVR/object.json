@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "html-widget",
+  "objectID": "01M879B5FTVJMYC0J71YYB1GVR",
+  "title": "Mahiru - Task Companion",
+  "description": "A cute task widget with animations, ready to wrap into an Android APK via Capacitor or Cordova",
+  "status": "ready",
+  "lifecycle": "live",
+  "createdAt": "2026-11-24T17:23:34.017Z",
+  "updatedAt": "2026-11-24T17:23:34.017Z",
+  "origin": {
+    "kind": "tool",
+    "sessionID": "ses_e01b98f66ffeOAGCdb1YP8u7jF",
+    "messageID": "msg_20e953ca6001iRK4azHwpZqFGj",
+    "callID": "call-4c086e2f-ff40-4d3c-b3f9-5c6c51fa1a3c"
+  },
+  "sourceRefs": [
+    {
+      "role": "original",
+      "path": "mahiru-widget.html",
+      "displayPath": "mahiru-widget.html",
+      "workspacePath": "mahiru-widget.html",
+      "mutable": false,
+      "copied": false,
+      "availability": "missing",
+      "exists": false
+    },
+    {
+      "role": "authoring",
+      "path": ".buddy/objects/v1/html-widget/01M879B5FTVJMYC0J71YYB1GVR/source",
+      "displayPath": ".buddy/objects/v1/html-widget/01M879B5FTVJMYC0J71YYB1GVR/source",
+      "workspacePath": ".buddy/objects/v1/html-widget/01M879B5FTVJMYC0J71YYB1GVR/source",
+      "mutable": true,
+      "copied": false,
+      "availability": "available",
+      "exists": true,
+      "sizeBytes": 7619,
+      "modifiedAt": "2026-11-24T17:23:09.938Z"
+    }
+  ],
+  "views": [
+    {
+      "viewID": "runtime",
+      "label": "Widget",
+      "surfaces": [
+        "inline",
+        "bench",
+        "source"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "inline": {
+        "renderer": "html-widget",
+        "params": {
+          "renderer": "html-widget",
+          "entryPath": "mahiru-widget.html",
+          "viewportPreset": "standard_16_10"
+        }
+      },
+      "bench": {
+        "resolver": "object-view"
+      },
+      "source": {
+        "sourceRoot": ".buddy/objects/v1/html-widget/01M879B5FTVJMYC0J71YYB1GVR/source",
+        "entryPath": "mahiru-widget.html"
+      }
+    }
+  ],
+  "summary": {
+    "kind": "html-widget",
+    "entryPath": "mahiru-widget.html",
+    "viewportPreset": "standard_16_10",
+    "sourceVersion": "6C53D31A199B3248CBF12C44BA",
+    "warnings": []
+  }
+}

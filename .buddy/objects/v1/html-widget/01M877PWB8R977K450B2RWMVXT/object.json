@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "html-widget",
+  "objectID": "01M877PWB8R977K450B2RWMVXT",
+  "title": "Mahiru - Anime AI Companion",
+  "description": "Interactive anime-style Mahiru chat widget with expressions, movement while talking, and a Gemini-like chat interface.",
+  "status": "ready",
+  "lifecycle": "live",
+  "createdAt": "2026-11-24T16:55:00.717Z",
+  "updatedAt": "2026-11-24T16:55:00.717Z",
+  "origin": {
+    "kind": "tool",
+    "sessionID": "ses_e01b98f66ffeOAGCdb1YP8u7jF",
+    "messageID": "msg_20e7b63d6001bmBkqsxrGBM8A6",
+    "callID": "call-34f9df6e-1f6c-49f7-b4f8-64db5c4ba34b"
+  },
+  "sourceRefs": [
+    {
+      "role": "original",
+      "path": "mahiru-widget.html",
+      "displayPath": "mahiru-widget.html",
+      "workspacePath": "mahiru-widget.html",
+      "mutable": false,
+      "copied": false,
+      "availability": "missing",
+      "exists": false
+    },
+    {
+      "role": "authoring",
+      "path": ".buddy/objects/v1/html-widget/01M877PWB8R977K450B2RWMVXT/source",
+      "displayPath": ".buddy/objects/v1/html-widget/01M877PWB8R977K450B2RWMVXT/source",
+      "workspacePath": ".buddy/objects/v1/html-widget/01M877PWB8R977K450B2RWMVXT/source",
+      "mutable": true,
+      "copied": false,
+      "availability": "available",
+      "exists": true,
+      "sizeBytes": 17940,
+      "modifiedAt": "2026-11-24T16:54:55.939Z"
+    }
+  ],
+  "views": [
+    {
+      "viewID": "runtime",
+      "label": "Widget",
+      "surfaces": [
+        "inline",
+        "bench",
+        "source"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "inline": {
+        "renderer": "html-widget",
+        "params": {
+          "renderer": "html-widget",
+          "entryPath": "mahiru-widget.html",
+          "viewportPreset": "standard_16_10"
+        }
+      },
+      "bench": {
+        "resolver": "object-view"
+      },
+      "source": {
+        "sourceRoot": ".buddy/objects/v1/html-widget/01M877PWB8R977K450B2RWMVXT/source",
+        "entryPath": "mahiru-widget.html"
+      }
+    }
+  ],
+  "summary": {
+    "kind": "html-widget",
+    "entryPath": "mahiru-widget.html",
+    "viewportPreset": "standard_16_10",
+    "sourceVersion": "69EE3654CE9543399CCE5D7903",
+    "warnings": []
+  }
+}

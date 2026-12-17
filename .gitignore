@@ -1,0 +1,28 @@
+# Unity
+[Ll]ibrary/
+[Ll]ogs/
+[Mm]emory/
+[Rr]eports/
+[Ss]cripts/
+[Bb]uild/
+[Bb]uilds/
+[Cc]ache/
+[Cc]erts/
+[Dd]b/
+[Ll]ocal/
+[Aa]ppdata/
+[Oo]bj/
+[Tt]emp/
+[Cc]overage/
+
+# Visual Studio / Rider
+.vs/
+*.sln
+*.csproj
+*.user
+*.userprefs
+*.unityproj
+
+# OS
+.DS_Store
+Thumbs.db

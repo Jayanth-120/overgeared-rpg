@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "html-widget",
+  "objectID": "01M6E85C94FD4NMVBTX1F9YJ6G",
+  "title": "SAINT: Echoes of the Frontier",
+  "description": "A playable, original Satisfy-inspired RPG prototype with branching class paths, emergent progression, crafting, quests, and risk-based combat.",
+  "status": "ready",
+  "lifecycle": "live",
+  "createdAt": "2026-11-02T13:46:13.167Z",
+  "updatedAt": "2026-11-02T13:46:13.167Z",
+  "origin": {
+    "kind": "tool",
+    "sessionID": "ses_e637eb3d4ffeDbTQ4VSFcOQEux",
+    "messageID": "msg_19c8286e7001szsiKLiCyIfx6V",
+    "callID": "call_f2b2e4050aac4d1896b448794aa0e6cf"
+  },
+  "sourceRefs": [
+    {
+      "role": "original",
+      "path": "satisfy-inspired.html",
+      "displayPath": "satisfy-inspired.html",
+      "workspacePath": "satisfy-inspired.html",
+      "mutable": false,
+      "copied": false,
+      "availability": "missing",
+      "exists": false
+    },
+    {
+      "role": "authoring",
+      "path": ".buddy/objects/v1/html-widget/01M6E85C94FD4NMVBTX1F9YJ6G/source",
+      "displayPath": ".buddy/objects/v1/html-widget/01M6E85C94FD4NMVBTX1F9YJ6G/source",
+      "workspacePath": ".buddy/objects/v1/html-widget/01M6E85C94FD4NMVBTX1F9YJ6G/source",
+      "mutable": true,
+      "copied": false,
+      "availability": "available",
+      "exists": true,
+      "sizeBytes": 13840,
+      "modifiedAt": "2026-11-02T13:46:01.996Z"
+    }
+  ],
+  "views": [
+    {
+      "viewID": "runtime",
+      "label": "Widget",
+      "surfaces": [
+        "inline",
+        "bench",
+        "source"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "inline": {
+        "renderer": "html-widget",
+        "params": {
+          "renderer": "html-widget",
+          "entryPath": "satisfy-inspired.html",
+          "viewportPreset": "wide_16_9"
+        }
+      },
+      "bench": {
+        "resolver": "object-view"
+      },
+      "source": {
+        "sourceRoot": ".buddy/objects/v1/html-widget/01M6E85C94FD4NMVBTX1F9YJ6G/source",
+        "entryPath": "satisfy-inspired.html"
+      }
+    }
+  ],
+  "summary": {
+    "kind": "html-widget",
+    "entryPath": "satisfy-inspired.html",
+    "viewportPreset": "wide_16_9",
+    "sourceVersion": "2C60A82306E93C95D4E2B88EDA",
+    "warnings": []
+  }
+}

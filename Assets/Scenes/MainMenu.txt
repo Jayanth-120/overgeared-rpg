@@ -1,0 +1,17 @@
+MAIN MENU SCENE SETUP
+====================
+1. Create new scene: MainMenu
+2. Add Canvas with:
+   - "Host" button -> MainMenu.Host()
+   - "Join" button -> MainMenu.Join()
+   - "Quit" button -> MainMenu.Quit()
+3. Add NetworkManager to scene
+4. Add NetworkManagerSetup to any GameObject, assign:
+   - networkManager = the NetworkManager
+   - playerPrefab = your Player prefab
+5. Add SceneLoader to any GameObject, assign:
+   - fade = CanvasGroup on a black fade panel
+   - bar = Image component set to Fill method
+6. Add FadeController to the fade panel GameObject
+7. Add LoadingBar to the loading bar Image
+8. Add this scene to Build Settings (File > Build Settings > Add Open Scenes)

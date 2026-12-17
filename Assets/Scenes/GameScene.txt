@@ -1,0 +1,18 @@
+GAME SCENE SCENE SETUP
+=====================
+1. Create new scene: GameScene
+2. Add ProBuilder geometry:
+   - Dungeon: narrow corridors with block walls
+   - City: open plaza with block buildings
+   - Boss Arena: circular platform
+3. Add SpawnPoint at city center, check "isSafePoint"
+4. Place Boss prefab in arena
+5. Place SupportAI prefab, assign Player field
+6. Add InventoryUI canvas:
+   - panel, weaponName (TMP), weaponStats (TMP), enhanceButton
+7. Add XPBar: Image (Fill), link PlayerSession
+8. Add LevelUpUI: panel, levelText (TMP)
+9. Add RespawnDialog: panel, logoutBtn, safeBtn
+10. Add TooltipManager: panel, text (TMP)
+11. Add SaveSystem to any GameObject
+12. Add this scene to Build Settings
