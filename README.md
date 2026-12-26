@@ -5,7 +5,7 @@ A small, original 3D action-RPG prototype inspired by progression-heavy fantasy 
 ## Open and play
 
 1. Open Unity Hub and choose **Add → Add project from disk**.
-2. Select this repository folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`). Use Unity **2022.3 LTS**.
+2. Select this repository folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`). Use Unity **6000.7.1f1** or a compatible Unity 6 release.
 3. Let Unity resolve packages and finish importing.
 4. In the Editor choose **Overgeared Prototype → Create Playable Demo Scene**.
 5. Open `Assets/Scenes/PlayableDemo.unity` if it is not already open, then press Play.
@@ -21,10 +21,11 @@ Controls: **WASD/arrows** move; **Space or left click** attack; **E** saves a lo
 - JSON save data in `Application.persistentDataPath`; logout location is saved on `E`, pause, and application quit.
 - XP death penalty and selectable respawn point.
 - Editor menu command to create the demo scene and add it to Build Settings.
+- Uses Unity built-in systems only; no third-party packages are required for the demo.
 
 ## Not implemented yet
 
-This is **not** a finished AAA game or online MMO. Netcode is included as a package dependency, but multiplayer, authoritative servers, matchmaking, account/cloud saves, polished UI, animation, sound, production art, and a full quest/skill-tree system still need implementation. The current demo is a local single-player vertical slice.
+This is **not** a finished AAA game or online MMO. Multiplayer, authoritative servers, matchmaking, account/cloud saves, polished UI, animation, sound, production art, and a full quest/skill-tree system still need implementation. The current demo is a local single-player vertical slice.
 
 ## GitHub
 

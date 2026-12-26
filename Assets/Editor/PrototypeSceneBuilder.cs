@@ -17,5 +17,12 @@ public static class PrototypeSceneBuilder
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(path, true) };
         Debug.Log("Created PlayableDemo. Press Play. Controls: WASD, Space/click, E save, R return, H enhance.");
     }
+
+    [MenuItem("Overgeared Prototype/Create and Play Demo")]
+    public static void CreateAndPlay()
+    {
+        CreateDemo();
+        EditorApplication.isPlaying = true;
+    }
 }
 #endif
