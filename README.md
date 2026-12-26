@@ -1,43 +1,33 @@
-# Overgeared-Style RPG Prototype (Unity)
+# Dungeon Frontier — Unity RPG Prototype
 
-A multiplayer action RPG prototype with:
-- **Overgeared-inspired loot system** - weapons, enhancement stones, rarity drops (Common to Mythic)
-- **Online multiplayer** - Unity Netcode for GameObjects (host/client)
-- **Dungeons, cities, boss arenas** - ProBuilder blockout
-- **Support AI** - Morphius-style companion (heal + buff)
-- **Progression** - XP, level-up, stat scaling, skill points, skill tree with tooltips
-- **Death system** - 10% XP penalty, respawn at logout point or safe point
-- **Save/load** - JSON file-based session persistence
-- **Scene transitions** - fade + loading bar between menu and game
+A small, original 3D action-RPG prototype inspired by progression-heavy fantasy RPGs. It uses original placeholder geometry and does not include Genshin Impact or Overgeared maps, characters, art, or other protected assets.
 
-## Requirements
-- Unity 2022.3 LTS or later
-- Packages: Netcode for GameObjects, ProBuilder, TextMeshPro
+## Open and play
 
-## Setup
-1. Open Unity Hub, create new 3D (URP) project
-2. Copy `Assets/` folder into your project
-3. Install packages via Package Manager (Unity Registry):
-   - Netcode for GameObjects
-   - ProBuilder
-   - TextMeshPro
-4. Open `Assets/Scenes/MainMenu.txt` and `Assets/Scenes/GameScene.txt` for setup instructions
-5. Build settings: add both scenes
-6. Press Play
+1. Open Unity Hub and choose **Add → Add project from disk**.
+2. Select this repository folder (the folder containing `Assets`, `Packages`, and `ProjectSettings`). Use Unity **2022.3 LTS**.
+3. Let Unity resolve packages and finish importing.
+4. In the Editor choose **Overgeared Prototype → Create Playable Demo Scene**.
+5. Open `Assets/Scenes/PlayableDemo.unity` if it is not already open, then press Play.
 
-## Git
-This folder is a local git repo. To push to GitHub:
+Controls: **WASD/arrows** move; **Space or left click** attack; **E** saves a logout point; **R** returns to it; **H** attempts enhancement. The HUD also lets you choose a logout-point or city-safe-point respawn after defeat. Boss defeat grants XP, gold, an enhancement stone, and a randomized-rarity weapon pickup.
 
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git branch -M main
-git push -u origin main
-```
+## What is implemented
 
-## Scripts
-- `Assets/Scripts/Core/` - networking, scene loading, fade, loading bar, main menu
-- `Assets/Scripts/Combat/` - player attack, boss combat, balance, damage popup, audio
-- `Assets/Scripts/Loot/` - loot system, inventory UI, loot pickup
-- `Assets/Scripts/Progression/` - player session, save/load, death, respawn, XP bar, level up, stats, skill points
-- `Assets/Scripts/Skills/` - skill nodes, skill tree UI, tooltips, line connectors
-- `Assets/Scripts/AI/` - Morphius-style support AI
+- Runtime-generated city/dungeon/boss-arena graybox, player, camera, guardian, and companion.
+- Melee combat and a boss that pursues and attacks the player.
+- Rarity-based weapon drops, pickup, XP/level progression, gold, enhancement stones, enhancement attempts.
+- Companion follow and automatic healing.
+- JSON save data in `Application.persistentDataPath`; logout location is saved on `E`, pause, and application quit.
+- XP death penalty and selectable respawn point.
+- Editor menu command to create the demo scene and add it to Build Settings.
+
+## Not implemented yet
+
+This is **not** a finished AAA game or online MMO. Netcode is included as a package dependency, but multiplayer, authoritative servers, matchmaking, account/cloud saves, polished UI, animation, sound, production art, and a full quest/skill-tree system still need implementation. The current demo is a local single-player vertical slice.
+
+## GitHub
+
+Remote: `https://github.com/Jayanth-120/overgeared-rpg.git`
+
+Push commits with `git push origin main` after confirming the changes you want are staged. Unity's generated `Library/` and build outputs are ignored.

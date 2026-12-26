@@ -1,28 +1,26 @@
-# Unity
+# Unity-generated folders
 [Ll]ibrary/
-[Ll]ogs/
-[Mm]emory/
-[Rr]eports/
-[Ss]cripts/
+[Tt]emp/
+[Oo]bj/
 [Bb]uild/
 [Bb]uilds/
-[Cc]ache/
-[Cc]erts/
-[Dd]b/
-[Ll]ocal/
-[Aa]ppdata/
-[Oo]bj/
-[Tt]emp/
-[Cc]overage/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
 
-# Visual Studio / Rider
+# IDE files
 .vs/
-*.sln
+.idea/
 *.csproj
+*.sln
+*.suo
 *.user
 *.userprefs
-*.unityproj
+*.pidb
+*.booproj
+*.svd
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
